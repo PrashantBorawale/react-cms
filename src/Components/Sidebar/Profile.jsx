@@ -1,80 +1,278 @@
-// src/Components/Post.jsx
 import React from "react";
-import { School, Email, Language, LocationOn } from "@mui/icons-material";
+import {
+  Card,
+  CardContent,
+  Avatar,
+  Typography,
+  IconButton,
+  Button,
+} from "@mui/material";
+import {
+  Facebook,
+  Twitter,
+  LinkedIn,
+  Instagram,
+  Edit,
+} from "@mui/icons-material";
 
 const Profile = () => {
   return (
-    <div className="bg-gray-100 min-h-screen dark:bg-gray-900 text-gray-800 dark:text-white transition-all">
-      {/* Page Title + Breadcrumb */}
-      <div className="bg-[#1c283d] text-white rounded-lg shadow-md p-4 mb-6 flex justify-between items-center">
-        <h2 className="text-xl font-semibold">Profile</h2>
-        <div className="flex items-center space-x-2">
-          <span className="text-gray-400">🏠 /</span>
-          <span className="text-blue-400 font-medium">User Profile</span>
-        </div>
+    <div className="min-h-screen text-[#E2E8F0] px-1 md:px-2 py-1 font-[Inter,sans-serif]">
+      {/* Breadcrumb */}
+      <div className="flex justify-end text-[#64748B] text-sm mb-6">
+        <span className="cursor-pointer hover:text-gray-300">Home</span>
+        <span className="mx-2">{">"}</span>
+        <span className="text-white">Profile</span>
       </div>
 
-      {/* Profile Header */}
-      <div className="bg-[#1c283d] rounded-xl shadow-lg overflow-hidden">
-        {/* Cover Image */}
-        <div className="relative">
-          <img
-            src="https://images.unsplash.com/photo-1522199710521-72d69614c702?auto=format&fit=crop&w=1350&q=80"
-            alt="Cover"
-            className="w-full h-56 object-cover"
-          />
-          {/* Avatar */}
-          <div className="absolute bottom-[-50px] left-1/2 transform -translate-x-1/2">
-            <img
-              src="https://cdn-icons-png.flaticon.com/512/147/147144.png"
-              alt="Profile"
-              className="w-24 h-24 rounded-full border-4 border-[#1c283d] shadow-lg"
-            />
-          </div>
-        </div>
+      {/* Main Heading */}
+      <div className="mb-3">
+        <Typography variant="h5" className="font-semibold text-white">
+          Profile
+        </Typography>
+      </div>
 
-        {/* Profile Info */}
-        <div className="pt-16 pb-6 text-center">
-          <h3 className="text-2xl font-semibold">Jonathan Deo</h3>
-          <p className="text-gray-400">Designer</p>
+      {/* ===== PROFILE CARD ===== */}
+      <Card
+        sx={{
+          backgroundColor: "#0F172A",
+          borderRadius: "16px",
+          border: "1px solid #1E293B",
+          boxShadow: "0px 2px 12px rgba(0,0,0,0.2)",
+          color: "#E2E8F0",
+          marginBottom: "2rem",
+        }}
+      >
+        <CardContent>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            {/* Left Section - Avatar + Info */}
+            <div className="flex items-center gap-5">
+              <Avatar
+                alt="Musharof Chowdhury"
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                sx={{ width: 80, height: 80 }}
+              />
+              <div>
+                <Typography
+                  variant="h6"
+                  sx={{ color: "#FFFFFF", fontWeight: 600 }}
+                >
+                  Musharof Chowdhury
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "#94A3B8",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    marginTop: "4px",
+                  }}
+                >
+                  Team Manager <span>|</span> Arizona, United States
+                </Typography>
+              </div>
+            </div>
 
-          {/* Stats */}
-          <div className="flex justify-center space-x-12 mt-6 text-gray-300">
-            <div>
-              <p className="text-lg font-bold">938</p>
-              <p className="text-sm">Posts</p>
+            {/* Right Section - Social Icons + Edit */}
+            <div className="flex items-center gap-4">
+              <IconButton
+                sx={{
+                  color: "#94A3B8",
+                  backgroundColor: "#1E293B",
+                  "&:hover": { backgroundColor: "#334155" },
+                }}
+              >
+                <Facebook fontSize="small" />
+              </IconButton>
+              <IconButton
+                sx={{
+                  color: "#94A3B8",
+                  backgroundColor: "#1E293B",
+                  "&:hover": { backgroundColor: "#334155" },
+                }}
+              >
+                <Twitter fontSize="small" />
+              </IconButton>
+              <IconButton
+                sx={{
+                  color: "#94A3B8",
+                  backgroundColor: "#1E293B",
+                  "&:hover": { backgroundColor: "#334155" },
+                }}
+              >
+                <LinkedIn fontSize="small" />
+              </IconButton>
+              <IconButton
+                sx={{
+                  color: "#94A3B8",
+                  backgroundColor: "#1E293B",
+                  "&:hover": { backgroundColor: "#334155" },
+                }}
+              >
+                <Instagram fontSize="small" />
+              </IconButton>
+              <Button
+                variant="outlined"
+                startIcon={<Edit />}
+                sx={{
+                  color: "#E2E8F0",
+                  borderColor: "#1E293B",
+                  textTransform: "none",
+                  borderRadius: "12px",
+                  "&:hover": { borderColor: "#475569", background: "#1E293B" },
+                }}
+              >
+                Edit
+              </Button>
             </div>
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
-      {/* Introduction Card Below */}
-      <div className="bg-[#1c283d] text-white p-3 rounded-lg shadow-md mt-6 max-w-md">
-        <h3 className="text-lg font-semibold mb-3">Introduction</h3>
-        <p className="text-gray-300 text-sm leading-relaxed mb-4">
-          Hello, I am Jonathan Deo. I love making websites and graphics. Lorem
-          ipsum dolor sit amet, consectetur adipiscing elit.
-        </p>
+      {/* ===== PERSONAL INFORMATION CARD ===== */}
+      <Card
+        sx={{
+          backgroundColor: "#0F172A",
+          borderRadius: "16px",
+          border: "1px solid #1E293B",
+          boxShadow: "0px 2px 12px rgba(0,0,0,0.2)",
+          color: "#E2E8F0",
+          marginBottom: "2rem",
+        }}
+      >
+        <CardContent>
+          {/* Header */}
+          <div className="flex justify-between items-center mb-4">
+            <Typography variant="h6" sx={{ fontWeight: 600, color: "#FFFFFF" }}>
+              Personal Information
+            </Typography>
+            <Button
+              variant="outlined"
+              startIcon={<Edit />}
+              sx={{
+                color: "#E2E8F0",
+                borderColor: "#1E293B",
+                textTransform: "none",
+                borderRadius: "12px",
+                "&:hover": { borderColor: "#475569", background: "#1E293B" },
+              }}
+            >
+              Edit
+            </Button>
+          </div>
 
-        <div className="space-y-3 text-gray-300 text-sm">
-          <div className="flex items-center space-x-2">
-            <School sx={{ fontSize: 18, color: "#00bcd4" }} />
-            <span>Sir, P P Institute Of Science</span>
+          {/* Details Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12 text-sm">
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">
+                First Name
+              </Typography>
+              <Typography className="font-medium text-white">
+                Musharof
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">Last Name</Typography>
+              <Typography className="font-medium text-white">
+                Chowdhury
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">
+                Email Address
+              </Typography>
+              <Typography className="font-medium text-white">
+                randomuser@pimjo.com
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">Phone</Typography>
+              <Typography className="font-medium text-white">
+                +09 363 398 46
+              </Typography>
+            </div>
+
+            <div className="sm:col-span-2">
+              <Typography className="text-[#94A3B8] mb-1">Bio</Typography>
+              <Typography className="font-medium text-white leading-relaxed">
+                Team Manager
+              </Typography>
+            </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <Email sx={{ fontSize: 18, color: "#00bcd4" }} />
-            <span>xyzjonathan@gmail.com</span>
+        </CardContent>
+      </Card>
+
+      {/* ===== ADDRESS CARD ===== */}
+      <Card
+        sx={{
+          backgroundColor: "#0F172A",
+          borderRadius: "16px",
+          border: "1px solid #1E293B",
+          boxShadow: "0px 2px 12px rgba(0,0,0,0.2)",
+          color: "#E2E8F0",
+        }}
+      >
+        <CardContent>
+          {/* Header */}
+          <div className="flex justify-between items-center mb-4">
+            <Typography variant="h6" sx={{ fontWeight: 600, color: "#FFFFFF" }}>
+              Address
+            </Typography>
+            <Button
+              variant="outlined"
+              startIcon={<Edit />}
+              sx={{
+                color: "#E2E8F0",
+                borderColor: "#1E293B",
+                textTransform: "none",
+                borderRadius: "12px",
+                "&:hover": { borderColor: "#475569", background: "#1E293B" },
+              }}
+            >
+              Edit
+            </Button>
           </div>
-          <div className="flex items-center space-x-2">
-            <Language sx={{ fontSize: 18, color: "#00bcd4" }} />
-            <span>www.xyz.com</span>
+
+          {/* Details Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-12 text-sm">
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">Country</Typography>
+              <Typography className="font-medium text-white">
+                United States
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">
+                City/State
+              </Typography>
+              <Typography className="font-medium text-white">
+                Phoenix, Arizona, United States
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">
+                Postal Code
+              </Typography>
+              <Typography className="font-medium text-white">
+                ERT 2489
+              </Typography>
+            </div>
+
+            <div>
+              <Typography className="text-[#94A3B8] mb-1">TAX ID</Typography>
+              <Typography className="font-medium text-white">
+                AS4568384
+              </Typography>
+            </div>
           </div>
-          <div className="flex items-center space-x-2">
-            <LocationOn sx={{ fontSize: 18, color: "#00bcd4" }} />
-            <span>Newyork, USA - 100001</span>
-          </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };

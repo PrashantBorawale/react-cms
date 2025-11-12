@@ -8,6 +8,7 @@ import PostList from "./Components/Sidebar/PostList";
 import Users from "./Components/Sidebar/Users";
 import DeletedPost from "./Components/Sidebar/DeletedPost";
 import Gallery from "./Components/Sidebar/Gallery";
+import Dashboard from "./Components/Sidebar/Dashboard";
 
 function App() {
   return (
@@ -19,10 +20,10 @@ function App() {
 
         {/* Protected layout */}
         <Route path="/dashboard" element={<Main />}>
-          <Route index element={<h1>Welcome to Dashboard</h1>} />
-          <Route path="users" element={<Users />} /> {/* ✅ Added */}
+          <Route index element={<Dashboard />} />
+          <Route path="users" element={<Users />} />
           <Route path="profile" element={<Profile />} />
-          <Route path="gallery" element={<Gallery/>} />
+          <Route path="gallery" element={<Gallery />} />
           <Route path="blogpost" element={<PostList />} />
           <Route path="deletedposts" element={<DeletedPost />} />
         </Route>
